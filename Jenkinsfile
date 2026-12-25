@@ -24,6 +24,27 @@ pipeline {
             }
         }
 
+        stage('Check Execution Environment') {
+    steps {
+        sh '''
+            echo "Hostname:"
+            hostname
+
+            echo "User:"
+            whoami
+
+            echo "Groups:"
+            id
+
+            echo "Docker socket:"
+            ls -l /var/run/docker.sock
+
+            echo "AWS identity:"
+            aws sts get-caller-identity
+        '''
+    }
+}
+
         stage('AWS Authentication') {
             steps {
                 sh '''
